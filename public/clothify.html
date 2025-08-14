@@ -658,6 +658,16 @@
         firebase.initializeApp(firebaseConfig);
         const auth = firebase.auth();
 
+         // Check login state
+        auth.onAuthStateChanged(user => {
+            if (!user) {
+                // If no user, go back to login
+                window.location.href = "signin.html";
+            } else {
+                console.log("Logged in as:", user.email);
+            }
+        });
+
         auth.onAuthStateChanged((user) => {
             if (user) {
                 document.getElementById("userEmail").innerText = `Logged in as: ${user.email}`;
