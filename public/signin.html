@@ -1,0 +1,133 @@
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Clothify Store - Sign In</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Inter:wght@400;600&display=swap"
+        rel="stylesheet" />
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        .brand {
+            font-family: 'Great Vibes', cursive;
+        }
+    </style>
+</head>
+
+<body class="min-h-screen flex items-center justify-center bg-gradient-to-br from-[#372119] to-[#e8ded3]">
+    <div class="w-full max-w-4xl h-[500px] rounded-lg overflow-hidden flex flex-col md:flex-row shadow-2xl">
+
+        <!-- Left panel -->
+        <div class="md:w-1/2 hidden md:block">
+            <img src="./flaylat-of-mens-clothes.jpg" alt="Fashion store display" class="w-full h-full object-cover" />
+        </div>
+
+        <!-- Right panel -->
+        <div class="bg-[#e0d3c0] flex flex-col justify-between px-8 py-8 md:w-1/2">
+            <div class="text-center">
+                <h1 class="brand text-4xl text-[#3e2723]">Clothify</h1>
+                <p class="text-xs text-[#5d4037]">Fashion for Everyone</p>
+            </div>
+
+            <div>
+                <h2 class="text-[#3e2723] font-semibold text-sm mb-1 text-center">Sign In to your account</h2>
+                <p class="text-xs text-gray-600 mb-4 text-center">
+                    Don’t have an account? <a class="text-[#8d6e63] hover:underline" href="index.html">Sign up</a>
+                </p>
+
+                <form class="space-y-3">
+                    <div>
+                        <label class="block text-xs text-gray-700 mb-1" for="email">Email address</label>
+                        <input id="email" required type="email"
+                            class="w-full bg-white text-gray-700 text-xs rounded-md px-3 py-1.5 border focus:outline-none focus:ring-2 focus:ring-[#8d6e63]" />
+                    </div>
+
+                    <div>
+                        <label class="block text-xs text-gray-700 mb-1" for="password">Password</label>
+                        <input id="password" required type="password"
+                            class="w-full bg-white text-gray-700 text-xs rounded-md px-3 py-1.5 border focus:outline-none focus:ring-2 focus:ring-[#8d6e63]" />
+                    </div>
+
+                    <button type="submit"
+                        class="w-full bg-[#8d6e63] text-white text-xs font-semibold rounded-md py-1.5 mt-2 hover:bg-[#6d4c41] transition-colors">
+                        Sign In
+                    </button>
+                </form>
+
+                <div class="flex items-center my-4 text-gray-500 text-[0.65rem]">
+                    <hr class="flex-grow border-gray-400" />
+                    <span class="mx-3">Or sign in with</span>
+                    <hr class="flex-grow border-gray-400" />
+                </div>
+
+                <div class="flex space-x-3">
+                    <button type="button"
+                        class="google-btn flex items-center justify-center space-x-2 w-full bg-white border rounded-md py-1.5 text-gray-700 text-[0.65rem] hover:bg-gray-100 transition">
+                        <img class="w-4 h-4" src="https://www.google.com/s2/favicons?domain=google.com" alt="Google" />
+                        <span>Google</span>
+                    </button>
+
+                    <button type="button"
+                        class="flex items-center justify-center space-x-2 w-full bg-white border rounded-md py-1.5 text-gray-700 text-[0.65rem] hover:bg-gray-100 transition">
+                        <img class="w-4 h-4" src="https://www.facebook.com/favicon.ico" alt="Facebook" />
+                        <span>Facebook</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="https://www.gstatic.com/firebasejs/12.1.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/12.1.0/firebase-auth-compat.js"></script>
+
+    <script>
+        const firebaseConfig = {
+            apiKey: "AIzaSyB6fwVqioga4UwAnVDggFM6-Dq_VHstfMM",
+            authDomain: "word-counter-d737a.firebaseapp.com",
+            projectId: "word-counter-d737a",
+            storageBucket: "word-counter-d737a.firebasestorage.app",
+            messagingSenderId: "64618620430",
+            appId: "1:64618620430:web:2dc814794270a71ba1be5f"
+        };
+
+        firebase.initializeApp(firebaseConfig);
+        const auth = firebase.auth();
+
+        document.querySelector("form").addEventListener("submit", function (event) {
+            event.preventDefault();
+
+            const email = document.getElementById("email").value;
+            const password = document.getElementById("password").value;
+
+            auth.signInWithEmailAndPassword(email, password)
+                .then(() => {
+                    window.location.href = "clothify.html"; // Redirect after login
+                })
+                .catch(err => {
+                    alert(err.message);
+                });
+        });
+    </script>
+
+    <script>
+        // Google login button event
+        document.querySelector(".google-btn").addEventListener("click", function () {
+            const provider = new firebase.auth.GoogleAuthProvider();
+            auth.signInWithPopup(provider)
+                .then((result) => {
+                    // Google login success
+                    console.log("Google User:", result.user);
+                    window.location.href = "clothify.html"; // redirect
+                })
+                .catch((error) => {
+                    alert(error.message);
+                });
+        });
+    </script>
+
+</body>
+
+</html>
